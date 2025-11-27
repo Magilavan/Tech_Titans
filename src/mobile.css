@@ -1,0 +1,31 @@
+/* Mobile responsive fixes */
+.mobile-app {
+  width: 100vw;
+  max-width: 375px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.mobile-container {
+  width: 100%;
+  max-width: 375px;
+  background: #edf2f8;
+  overflow: hidden;
+}
+
+@media (max-width: 375px) {
+  .mobile-app, .mobile-container {
+    width: 100vw;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-app {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .mobile-container {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+}

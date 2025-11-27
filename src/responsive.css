@@ -1,0 +1,238 @@
+/* Mobile Responsive Styles for Bus-Seva App */
+
+/* Base responsive styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Mobile-first approach */
+.mobile-container {
+  width: 100%;
+  max-width: 375px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #edf2f8;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Responsive text sizes */
+.responsive-text-sm {
+  font-size: clamp(9px, 2.5vw, 11px);
+}
+
+.responsive-text-md {
+  font-size: clamp(11px, 3vw, 14px);
+}
+
+.responsive-text-lg {
+  font-size: clamp(14px, 4vw, 18px);
+}
+
+/* Responsive spacing */
+.responsive-padding {
+  padding: clamp(10px, 3vw, 20px);
+}
+
+.responsive-margin {
+  margin: clamp(5px, 2vw, 15px);
+}
+
+/* Responsive images */
+.responsive-image {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Responsive buttons */
+.responsive-button {
+  width: 100%;
+  max-width: 300px;
+  padding: clamp(10px, 3vw, 15px);
+  font-size: clamp(13px, 3.5vw, 16px);
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Responsive input fields */
+.responsive-input-container {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  padding: clamp(8px, 2.5vw, 12px);
+  margin-bottom: clamp(10px, 3vw, 15px);
+  border-radius: 25px;
+}
+
+.responsive-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: clamp(12px, 3vw, 14px);
+  padding-left: 8px;
+}
+
+/* Touch-friendly elements */
+.touch-friendly {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Responsive grid for navigation */
+.responsive-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(10px, 3vw, 20px);
+  gap: clamp(10px, 5vw, 30px);
+}
+
+.responsive-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2px, 1vw, 5px);
+  flex: 1;
+  max-width: 80px;
+}
+
+/* Responsive cards */
+.responsive-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: clamp(10px, 3vw, 20px);
+  padding: clamp(10px, 3vw, 20px);
+  margin: clamp(5px, 2vw, 15px) 0;
+  box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Responsive occupancy bars */
+.responsive-progress-container {
+  width: 100%;
+  background: #DDEDFF;
+  border-radius: clamp(5px, 2vw, 10px);
+  padding: clamp(4px, 1.5vw, 8px);
+}
+
+.responsive-progress-bar {
+  width: 100%;
+  height: clamp(6px, 2vw, 10px);
+  background: #BAD9FF;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+/* Media queries for different screen sizes */
+
+/* Small phones (320px and up) */
+@media (max-width: 375px) {
+  .mobile-container {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+  
+  .responsive-padding {
+    padding: 8px;
+  }
+  
+  .responsive-margin {
+    margin: 4px;
+  }
+}
+
+/* Large phones and small tablets (376px to 768px) */
+@media (min-width: 376px) and (max-width: 768px) {
+  .mobile-container {
+    max-width: 400px;
+    border-radius: 8px;
+  }
+}
+
+/* Tablets and desktop (769px and up) */
+@media (min-width: 769px) {
+  .mobile-container {
+    border-radius: 12px;
+    min-height: 812px;
+    height: 812px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+  
+  /* Center the container on larger screens */
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f0f2f5;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-container {
+    height: 100vh;
+    overflow-y: auto;
+  }
+  
+  .responsive-padding {
+    padding: 5px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .responsive-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mobile-container {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+  
+  .responsive-card {
+    background: #2a2a2a;
+    color: #ffffff;
+  }
+}
+
+/* Focus styles for accessibility */
+.responsive-button:focus,
+.responsive-input:focus {
+  outline: 2px solid #608EC9;
+  outline-offset: 2px;
+}
+
+/* Hover effects for desktop */
+@media (hover: hover) {
+  .responsive-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  .responsive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+}
